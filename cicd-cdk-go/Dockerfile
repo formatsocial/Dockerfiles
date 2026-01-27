@@ -12,7 +12,7 @@ RUN curl -fsSL -o go_amd64.tar.gz "https://go.dev/dl/go1.25.4.linux-amd64.tar.gz
 RUN curl -fsSL -o go_arm64.tar.gz "https://go.dev/dl/go1.25.4.linux-arm64.tar.gz"
 
 
-FROM node:18
+FROM node:25
 # Based on Debian buster.
 
 COPY --from=downloads /downloads /downloads
