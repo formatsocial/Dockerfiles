@@ -1,0 +1,29 @@
+# Dependabot version updates.
+#
+# NOTE: two settings are still needed for full coverage and cannot be set from
+# this file:
+#   1. Settings > Advanced Security > Dependabot alerts -> enable
+#      (free on private repos)
+#   2. Settings > Advanced Security > Dependabot private repository access ->
+#      grant access to the private formatsocial modules this repo depends on,
+#      or gomod updates cannot resolve the module graph.
+version: 2
+updates:
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "deps"
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "ci"
