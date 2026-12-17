@@ -12,8 +12,7 @@ RUN curl -fsSL -o go_amd64.tar.gz "https://go.dev/dl/go1.27.5.linux-amd64.tar.gz
 RUN curl -fsSL -o go_arm64.tar.gz "https://go.dev/dl/go1.27.5.linux-arm64.tar.gz"
 
 
-FROM node:25
-# Based on Debian buster.
+FROM node:26
 
 COPY --from=downloads /downloads /downloads
 
@@ -34,6 +33,11 @@ RUN npm install -g aws-cdk@2.1149.0 typescript
 RUN rm -rf /usr/local/go && tar -C /usr/local -xzf /downloads/go.tar.gz
 ENV PATH "$PATH:/usr/local/go/bin"
 ENV PATH "$PATH:/root/go/bin"
+
+# Jobs run as root, but GitHub mounts $HOME (/github/home) owned by the runner
+# user (uid 1001). jsii-runtime-go >= 1.143 refuses a package cache under a
+# parent dir owned by another user, so turn it off; each CI run starts fresh.
+ENV JSII_RUNTIME_PACKAGE_CACHE=disabled
 
 # Update.
 RUN apt-get update
